@@ -1,0 +1,399 @@
+/* ── reset & base ──────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0f1116;
+    --surface: #1a1d24;
+    --surface-hover: #22262f;
+    --border: #2a2e38;
+    --text: #e4e6eb;
+    --text-dim: #8b8f98;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --green: #00b894;
+    --orange: #fdcb6e;
+    --red: #e17055;
+    --radius: 10px;
+    --max-w: 800px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ── header ────────────────────────────────────────────────────── */
+
+header {
+    text-align: center;
+    padding: 3rem 1rem 1.5rem;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--text-dim);
+    margin-top: 0.4rem;
+    font-size: 1.05rem;
+}
+
+/* ── main layout ───────────────────────────────────────────────── */
+
+main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+}
+
+section {
+    margin-bottom: 2.5rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.hint {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 0.3rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ── search bar ────────────────────────────────────────────────── */
+
+.search-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent);
+}
+
+.search-bar button,
+.primary-btn,
+.secondary-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.search-bar button {
+    background: var(--accent);
+    color: #fff;
+}
+
+.search-bar button:hover {
+    background: var(--accent-light);
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #fff;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    padding: 0.9rem;
+}
+
+.primary-btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.primary-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.secondary-btn:hover {
+    background: var(--surface-hover);
+}
+
+/* ── track cards (search results & favorites) ──────────────────── */
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.track-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.track-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+.track-card.selected {
+    border-color: var(--green);
+    background: rgba(0, 184, 148, 0.08);
+}
+
+.track-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.track-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-artist {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-action {
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    width: 32px;
+    text-align: center;
+    color: var(--text-dim);
+}
+
+.track-card.selected .track-action {
+    color: var(--green);
+}
+
+.track-card.fav-card .track-action {
+    color: var(--red);
+    cursor: pointer;
+}
+
+/* ── loading ───────────────────────────────────────────────────── */
+
+.loader {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+
+/* ── recommendation results ────────────────────────────────────── */
+
+.results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    transition: border-color 0.2s;
+}
+
+.result-card:hover {
+    border-color: var(--accent);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.result-header img {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.result-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-meta .track-name {
+    font-size: 1.05rem;
+}
+
+.result-score {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.score-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-light);
+}
+
+.score-label {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.result-reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.reason-tag {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: rgba(108, 92, 231, 0.12);
+    color: var(--accent-light);
+    border: 1px solid rgba(108, 92, 231, 0.2);
+}
+
+.reason-tag[data-cat="Song Structure"] {
+    background: rgba(0, 184, 148, 0.10);
+    color: var(--green);
+    border-color: rgba(0, 184, 148, 0.2);
+}
+
+.reason-tag[data-cat="Harmony"] {
+    background: rgba(253, 203, 110, 0.10);
+    color: var(--orange);
+    border-color: rgba(253, 203, 110, 0.2);
+}
+
+.reason-tag[data-cat="Genre"] {
+    background: rgba(225, 112, 85, 0.10);
+    color: var(--red);
+    border-color: rgba(225, 112, 85, 0.2);
+}
+
+.reason-tag[data-cat="Rhythm"] {
+    background: rgba(162, 155, 254, 0.10);
+    color: #b8b0ff;
+    border-color: rgba(162, 155, 254, 0.2);
+}
+
+/* ── footer ────────────────────────────────────────────────────── */
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    max-width: var(--max-w);
+    margin: 0 auto;
+}
+
+/* ── responsive ────────────────────────────────────────────────── */
+
+@media (max-width: 500px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .result-header img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .score-value {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundPrint — Music Recommendations</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>SoundPrint</h1>
+        <p class="subtitle">Recommendations built from how your music actually sounds</p>
+    </header>
+
+    <main>
+        <!-- Step 1: Search and pick favorites -->
+        <section id="search-section">
+            <h2>1. Pick your favorite songs</h2>
+            <p class="hint">Search for songs you love. Add at least 1 (up to 10) to get personalized recommendations.</p>
+
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search by song, artist, or album..." autocomplete="off">
+                <button id="search-btn">Search</button>
+            </div>
+
+            <div id="search-results" class="track-list"></div>
+        </section>
+
+        <!-- Selected favorites -->
+        <section id="favorites-section" class="hidden">
+            <h2>Your favorites <span id="fav-count" class="badge">0</span></h2>
+            <div id="favorites-list" class="track-list"></div>
+            <button id="recommend-btn" class="primary-btn" disabled>Get Recommendations</button>
+        </section>
+
+        <!-- Loading state -->
+        <section id="loading-section" class="hidden">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Analyzing song structures, audio features, harmonic content, and more...</p>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section id="results-section" class="hidden">
+            <h2>Recommended for you</h2>
+            <p class="hint">Each recommendation explains <em>why</em> it matches your taste.</p>
+            <div id="results-list" class="results-list"></div>
+            <button id="start-over-btn" class="secondary-btn">Start Over</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>Powered by Spotify audio analysis. Song structure, harmony, rhythm, and audio features are all considered.</p>
+    </footer>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
